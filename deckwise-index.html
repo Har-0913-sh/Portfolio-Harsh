@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeckWise — flashcards</title>
+  <link rel="stylesheet" href="deckwise-style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">local-first · flashcards</p>
+        <h1>DeckWise</h1>
+        <p class="sub">Build a deck, study it, and let the app decide what to review next.</p>
+      </div>
+      <span class="count" id="deckCount">0 cards</span>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title">Build a deck</h2>
+      <form id="deckForm" class="stack-form" autocomplete="off">
+        <input id="frontInput" type="text" placeholder="Front (question or term)" aria-label="Card front" maxlength="120" required />
+        <input id="backInput" type="text" placeholder="Back (answer or definition)" aria-label="Card back" maxlength="200" required />
+        <button type="submit">Add card</button>
+      </form>
+      <p class="hint">Example: front “What does CSS stand for?” → back “Cascading Style Sheets”.</p>
+    </section>
+
+    <section class="panel ai-panel" aria-labelledby="aiPanelTitle">
+      <div class="ai-head">
+        <h2 class="panel-title" id="aiPanelTitle">Generate with AI</h2>
+        <span class="ai-badge">AI</span>
+      </div>
+      <p class="ai-sub">Paste notes, a paragraph, or a topic to generate ready-to-study Q&amp;A flashcards.</p>
+
+      <form id="aiForm" class="ai-form">
+        <textarea id="aiSourceInput" rows="5" placeholder="Paste study notes, textbook text, code concepts, or a topic (e.g., 'HTTP status codes: 200, 301, 400, 401, 403, 404, 500')…" aria-label="Study material for AI generation" required></textarea>
+        <div class="ai-controls">
+          <label class="ai-field">
+            <span>Cards</span>
+            <select id="aiCountSelect" aria-label="Number of cards to generate">
+              <option value="3">3 cards</option>
+              <option value="5" selected>5 cards</option>
+              <option value="8">8 cards</option>
+              <option value="10">10 cards</option>
+            </select>
+          </label>
+          <label class="ai-field">
+            <span>Level</span>
+            <select id="aiDifficultySelect" aria-label="Question difficulty">
+              <option value="mixed" selected>Mixed</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="exam prep">Exam prep</option>
+            </select>
+          </label>
+          <button type="submit" id="aiGenerateBtn" class="ai-btn">Generate Q&amp;A</button>
+        </div>
+      </form>
+
+      <p class="ai-status" id="aiStatus" role="status" aria-live="polite"></p>
+
+      <div class="ai-results" id="aiResults" hidden>
+        <div class="ai-results-head">
+          <span class="ai-results-count" id="aiResultsCount">0 generated cards</span>
+          <div class="ai-results-actions">
+            <button type="button" id="aiAddAllBtn" class="ai-btn-small">Add all to deck</button>
+            <button type="button" id="aiClearResultsBtn" class="ghost">Clear</button>
+          </div>
+        </div>
+        <div class="ai-list" id="aiList"></div>
+      </div>
+    </section>
+
+    <section class="study">
+      <div class="study-head">
+        <h2 class="panel-title">Study</h2>
+        <div class="study-tools">
+          <select id="deckSelect" aria-label="Choose deck"></select>
+          <button type="button" id="shuffleBtn" class="ghost">Shuffle</button>
+          <button type="button" id="resetBtn" class="ghost">Reset progress</button>
+        </div>
+      </div>
+
+      <div class="card-scene">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, click to flip">
+          <div class="card-face card-front">
+            <span class="card-label">Question</span>
+            <p id="frontText">No card yet.</p>
+            <span class="card-hint">Click or press space to flip</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-label">Answer</span>
+            <p id="backText">Add a card to start.</p>
+            <span class="card-hint">Click or press space to flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-controls">
+        <button type="button" id="prevBtn" class="ghost">← Prev</button>
+        <span class="progress" id="progress">0 / 0</span>
+        <button type="button" id="nextBtn" class="ghost">Next →</button>
+      </div>
+
+      <div class="rating-row">
+        <button type="button" class="rate" data-rating="again">Still shaky</button>
+        <button type="button" class="rate" data-rating="ok">Got it</button>
+        <button type="button" class="rate" data-rating="easy">Easy</button>
+      </div>
+      <p class="hint" id="feedback">Rate yourself to build a simple review queue.</p>
+    </section>
+  </main>
+  <script src="deckwise-app.js"></script>
+</body>
+</html>

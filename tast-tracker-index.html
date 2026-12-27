@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="tast-tracker-style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">local-first · vanilla JS</p>
+        <h1>Task Tracker</h1>
+        <p class="sub">Add tasks, check them off, filter what matters. Everything stays in your browser.</p>
+      </div>
+      <span class="count" id="count">0 tasks</span>
+    </header>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="taskInput" type="text" placeholder="What needs doing?" aria-label="New task" maxlength="120" required />
+      <button type="submit">Add task</button>
+    </form>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button class="filter is-active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">Active</button>
+      <button class="filter" data-filter="done">Done</button>
+    </div>
+
+    <ul class="list" id="list" aria-live="polite"></ul>
+    <p class="empty" id="empty" hidden>Nothing here yet. Add your first task above.</p>
+
+    <footer class="app-footer">
+      <span id="remaining">0 remaining</span>
+      <button type="button" id="clearDone" class="link">Clear completed</button>
+    </footer>
+  </main>
+  <script src="tast-tracker-app.js"></script>
+</body>
+</html>

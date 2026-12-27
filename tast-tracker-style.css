@@ -1,0 +1,203 @@
+:root {
+  --bg: #0b1020;
+  --panel: #141b31;
+  --line: #26314f;
+  --text: #e9edfa;
+  --muted: #9aa4bf;
+  --lime: #c8ff4d;
+  --danger: #ff7ac6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(87, 200, 255, .14), transparent 70%),
+    radial-gradient(50% 50% at 90% 100%, rgba(200, 255, 77, .10), transparent 70%),
+    var(--bg);
+  display: grid;
+  place-items: start center;
+  padding: 48px 20px 80px;
+}
+
+.app {
+  width: min(640px, 100%);
+  background: rgba(16, 22, 42, .78);
+  border: 1px solid rgba(140, 170, 255, .18);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+h1 { margin: 0; font-size: 30px; letter-spacing: -.03em; }
+.sub { margin: 6px 0 22px; color: var(--muted); font-size: 14px; }
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+
+.composer { display: flex; gap: 10px; }
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.composer input:focus {
+  outline: none;
+  border-color: rgba(200, 255, 77, .6);
+  box-shadow: 0 0 0 3px rgba(200, 255, 77, .12);
+}
+
+.composer button {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--lime), #8dffb0);
+  color: #0a0d16;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.composer button:hover { filter: brightness(1.05); }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 14px;
+}
+
+.filter {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter.is-active {
+  color: #0a0d16;
+  background: var(--lime);
+  border-color: var(--lime);
+  font-weight: 600;
+}
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.item label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--lime);
+  flex: none;
+}
+
+.item span {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.item.done span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.delete {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.delete:hover { color: var(--danger); background: rgba(255, 122, 198, .1); }
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 28px 0 12px;
+  font-size: 14px;
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: var(--lime);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link:hover { text-decoration: underline; }
